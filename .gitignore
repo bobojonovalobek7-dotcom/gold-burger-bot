@@ -1,0 +1,5 @@
+google_key.json
+hr_data_final.db
+__pycache__/
+.venv/
+.idea/

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>HR Ariza</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: var(--tg-theme-bg-color, #f5f5f5);
+            --text-color: var(--tg-theme-text-color, #000);
+            --hint-color: var(--tg-theme-hint-color, #999);
+            --button-color: var(--tg-theme-button-color, #2481cc);
+            --button-text: var(--tg-theme-button-text-color, #ffffff);
+            --secondary-bg: var(--tg-theme-secondary-bg-color, #ffffff);
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            padding-bottom: 80px; /* Pastki menyu uchun joy */
+        }
+
+        .header {
+            background-color: var(--secondary-bg);
+            padding: 20px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 18px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        .form-group {
+            background-color: var(--secondary-bg);
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            color: var(--hint-color);
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            border: none;
+            background: transparent;
+            font-size: 16px;
+            color: var(--text-color);
+            outline: none;
+            padding: 5px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-bottom: 2px solid var(--button-color);
+        }
+
+        /* TUGMA */
+        .main-btn {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--button-color);
+            color: var(--button-text);
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .main-btn:active {
+            opacity: 0.8;
+        }
+
+        /* PASTKI MENYU (Vizual) */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--secondary-bg);
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            border-top: 1px solid #eee;
+            z-index: 99;
+        }
+
+        .nav-item {
+            text-align: center;
+            font-size: 10px;
+            color: var(--hint-color);
+        }
+
+        .nav-item.active {
+            color: var(--button-color);
+            font-weight: bold;
+        }
+
+        .nav-icon {
+            font-size: 20px;
+            display: block;
+            margin-bottom: 3px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="header">📋 Ishga kirish arizasi</div>
+
+    <div class="container">
+
+        <!-- SHAXSIY MA'LUMOTLAR -->
+        <div class="form-group">
+            <label>1. To‘liq ism-familiyangiz</label>
+            <input type="text" id="full_name" placeholder="Aliyev Vali">
+        </div>
+
+        <div class="form-group">
+            <label>2. Tug‘ilgan sana</label>
+            <input type="date" id="birth_date">
+        </div>
+
+        <div class="form-group" style="display: flex; gap: 10px;">
+            <div style="flex: 1;">
+                <label>3. Yoshi</label>
+                <input type="number" id="age" placeholder="24">
+            </div>
+            <div style="flex: 1;">
+                <label>4. Jinsi</label>
+                <select id="gender">
+                    <option value="Erkak">Erkak</option>
+                    <option value="Ayol">Ayol</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>5. Yashash manzili</label>
+            <input type="text" id="address" placeholder="Toshkent sh...">
+        </div>
+
+        <div class="form-group">
+            <label>6. Telefon raqam</label>
+            <input type="tel" id="phone_number" value="+998">
+        </div>
+
+        <!-- ISH TAJRIBASI -->
+        <div class="form-group">
+            <label>7. Oldingi ish joyi</label>
+            <input type="text" id="previous_job" placeholder="Yo'q yoki kompaniya nomi">
+        </div>
+
+        <div class="form-group">
+            <label>8. Ish tajribasi (muddat)</label>
+            <input type="text" id="experience" placeholder="1 yil 6 oy">
+        </div>
+
+        <div class="form-group">
+            <label>9. Qaysi lavozimga topshiryapsiz?</label>
+            <select id="position">
+                <option value="Kassir">Kassir</option>
+                <option value="Oshpaz">Oshpaz</option>
+                <option value="Tozalovchi">Tozalovchi</option>
+                <option value="Boshqa">Boshqa</option>
+            </select>
+        </div>
+
+        <!-- QO'SHIMCHA -->
+        <div class="form-group">
+            <label>10. Qiziqishlar (Hobbi)</label>
+            <textarea id="hobby" rows="2"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>11. Ko‘nikmalar</label>
+            <textarea id="skills" rows="2"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>12. Maqsad</label>
+            <textarea id="purpose" rows="2"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>13. Kafil shaxs (Ism, Tel)</label>
+            <input type="text" id="guarantor" placeholder="Otasi: +998...">
+        </div>
+
+        <button class="main-btn" onclick="sendData()">YUBORISH</button>
+
+    </div>
+
+    <!-- PASTKI MENYU -->
+    <div class="bottom-nav">
+        <div class="nav-item active">
+            <span class="nav-icon">📝</span>
+            Ariza
+        </div>
+        <div class="nav-item">
+            <span class="nav-icon">🏢</span>
+            Kompaniya
+        </div>
+        <div class="nav-item">
+            <span class="nav-icon">📞</span>
+            Aloqa
+        </div>
+    </div>
+
+    <script>
+        let tg = window.Telegram.WebApp;
+        tg.expand();
+
+        function sendData() {
+            let fullName = document.getElementById("full_name").value;
+            let phone = document.getElementById("phone_number").value;
+            let age = document.getElementById("age").value;
+
+            if(!fullName || !phone || !age) {
+                tg.showPopup({title: "Xatolik", message: "Ism, Yosh va Telefon raqamni to'ldiring!"});
+                return;
+            }
+
+            let data = {
+                full_name: fullName,
+                birth_date: document.getElementById("birth_date").value,
+                age: age,
+                gender: document.getElementById("gender").value,
+                address: document.getElementById("address").value,
+                phone_number: phone,
+                previous_job: document.getElementById("previous_job").value || "-",
+                experience: document.getElementById("experience").value || "-",
+                position: document.getElementById("position").value,
+                hobby: document.getElementById("hobby").value || "-",
+                skills: document.getElementById("skills").value || "-",
+                purpose: document.getElementById("purpose").value || "-",
+                guarantor: document.getElementById("guarantor").value || "-"
+            };
+
+            tg.sendData(JSON.stringify(data));
+        }
+    </script>
+</body>
+</html>
